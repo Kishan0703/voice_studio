@@ -1,0 +1,96 @@
+.mark {
+  --mark-size: 40px;
+  --mark-radius: 11px;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  flex: 0 0 auto;
+  grid-template-columns: repeat(4, 2px);
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  overflow: visible;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: var(--mark-radius);
+  color: #fff;
+  background:
+    radial-gradient(circle at 28% 18%, rgb(255 255 255 / 18%), transparent 36%),
+    linear-gradient(145deg, #292b28 0%, #111210 72%);
+  box-shadow:
+    0 8px 18px rgb(22 62 50 / 20%),
+    0 2px 4px rgb(21 24 20 / 18%),
+    inset 0 1px 0 rgb(255 255 255 / 16%);
+}
+
+.mark::before {
+  position: absolute;
+  z-index: -1;
+  border-radius: calc(var(--mark-radius) + 4px);
+  background: #bfe5d7;
+  content: "";
+  inset: -4px;
+  opacity: 0.42;
+  transform: rotate(-4deg);
+}
+
+.mark::after {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 50%;
+  background: #56c49e;
+  box-shadow: 0 0 0 3px rgb(86 196 158 / 13%);
+  content: "";
+}
+
+.mark i {
+  display: block;
+  width: 2px;
+  height: var(--bar-height);
+  border-radius: 2px;
+  background: currentcolor;
+  box-shadow: 0 0 8px rgb(255 255 255 / 24%);
+  animation: markIn 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay) both;
+}
+
+.compact {
+  --mark-size: 30px;
+  --mark-radius: 8px;
+
+  gap: 2px;
+}
+
+.full {
+  --mark-size: 40px;
+}
+
+.compact::after {
+  top: 3px;
+  right: 3px;
+  width: 4px;
+  height: 4px;
+}
+
+@keyframes markIn {
+  from {
+    opacity: 0;
+    transform: scaleY(0.35);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark i {
+    animation: none;
+  }
+}
