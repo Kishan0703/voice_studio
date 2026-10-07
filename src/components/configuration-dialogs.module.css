@@ -1,0 +1,362 @@
+.wideDialog,
+.agentDialog {
+  width: min(1120px, calc(100vw - 40px));
+  max-width: none;
+  max-height: calc(100vh - 40px);
+  color: var(--text, #1b1b1f);
+  background: var(--surface, #fff);
+}
+
+.agentDialog {
+  width: min(1040px, calc(100vw - 40px));
+}
+
+.intro,
+.sectionHint {
+  margin: 0 0 18px;
+  color: var(--text-secondary, #62636b);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pipelineMeta,
+.twoColumn,
+.threeColumn {
+  display: grid;
+  gap: 14px;
+}
+
+.pipelineMeta,
+.twoColumn {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.threeColumn {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pipelineMeta {
+  margin-bottom: 14px;
+}
+
+.pipelineMeta label,
+.agentContent label {
+  display: grid;
+  gap: 6px;
+  color: var(--text-secondary, #62636b);
+  font-size: 12px;
+  font-weight: 560;
+}
+
+.pipelineMeta input,
+.pipelineMeta select,
+.stageRow input,
+.stageRow select,
+.agentContent input,
+.agentContent select,
+.agentContent textarea {
+  width: 100%;
+  min-height: 36px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong, #cfd0d4);
+  border-radius: 7px;
+  padding: 7px 9px;
+  color: var(--text, #1b1b1f);
+  background: var(--surface, #fff);
+  font: inherit;
+  font-size: 12px;
+}
+
+.agentContent textarea {
+  resize: vertical;
+}
+
+.stageList {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.stageRow {
+  display: grid;
+  grid-template-columns: 64px minmax(150px, 1.4fr) 100px 90px 82px 62px 68px;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border: 1px solid var(--line, #e5e5e7);
+  border-radius: 8px;
+  background: var(--surface-soft, #f9f9fa);
+}
+
+.reorder {
+  display: flex;
+  gap: 4px;
+}
+
+.reorder button,
+.remove {
+  min-height: 30px;
+  border: 1px solid var(--line, #e5e5e7);
+  border-radius: 6px;
+  color: var(--text-secondary, #62636b);
+  background: var(--surface, #fff);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.reorder button {
+  width: 28px;
+}
+
+.visibility {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.visibility input,
+.chips input,
+.checkline input {
+  width: 14px;
+  min-height: 14px;
+  margin: 0;
+}
+
+.leadCount {
+  color: var(--text-tertiary, #92939a);
+  font-size: 10px;
+}
+
+.remove {
+  color: var(--danger, #dc3551);
+}
+
+.agentContent {
+  display: grid;
+  gap: 16px;
+  max-height: calc(100vh - 180px);
+  padding-right: 6px;
+  overflow-y: auto;
+}
+
+.agentContent section {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line, #e5e5e7);
+  border-radius: 9px;
+  background: var(--surface-soft, #f9f9fa);
+}
+
+.agentContent h3 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+.agentContent .checkline {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  color: var(--text, #1b1b1f);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chips label {
+  display: flex;
+  min-height: 31px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 1px solid var(--line, #e5e5e7);
+  border-radius: 7px;
+  color: var(--text, #1b1b1f);
+  background: var(--surface, #fff);
+}
+
+.workflow,
+.mappingList {
+  display: grid;
+  gap: 7px;
+}
+
+.workflow > div {
+  display: grid;
+  grid-template-columns: 58px 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.workflowOrder {
+  display: flex;
+  gap: 4px;
+}
+
+.workflowOrder button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line, #e5e5e7);
+  border-radius: 6px;
+  color: var(--text-secondary, #62636b);
+  background: var(--surface, #fff);
+  cursor: pointer;
+}
+
+.mappingList > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) minmax(120px, 1fr) 130px;
+  align-items: center;
+  gap: 9px;
+}
+
+.mappingList strong {
+  text-transform: capitalize;
+  font-size: 12px;
+}
+
+.hourRange {
+  display: grid;
+  grid-template-columns: 1fr 20px 1fr;
+  align-items: center;
+  gap: 5px;
+}
+
+.hourRange > span {
+  color: var(--text-tertiary, #92939a);
+  text-align: center;
+  font-size: 10px;
+}
+
+.error {
+  margin: 12px 0 0;
+  color: var(--danger, #dc3551);
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .pipelineMeta,
+  .twoColumn,
+  .threeColumn {
+    grid-template-columns: 1fr;
+  }
+
+  .stageRow {
+    grid-template-columns: 54px 1fr 90px;
+  }
+
+  .stageRow > :nth-child(n + 4) {
+    grid-column: span 1;
+  }
+
+  .workflow > div,
+  .mappingList > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reference side-sheet treatment */
+.wideDialog,
+.agentDialog {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  width: min(780px, calc(100vw - 20px));
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d6d6da !important;
+  border-radius: 14px !important;
+  color: #1b1b1d;
+  background: #fff !important;
+  box-shadow: -24px 20px 60px rgb(26 26 31 / 16%) !important;
+}
+
+.agentDialog {
+  width: min(860px, calc(100vw - 20px));
+}
+
+.wideDialog [class*="fui-DialogBody"],
+.agentDialog [class*="fui-DialogBody"] {
+  height: 100%;
+}
+
+.intro,
+.sectionHint {
+  color: #73747b;
+  font-size: 11px;
+}
+
+.pipelineMeta input,
+.pipelineMeta select,
+.stageRow input,
+.stageRow select,
+.agentContent input,
+.agentContent select,
+.agentContent textarea {
+  min-height: 40px;
+  border-color: #cdced2;
+  border-radius: 7px;
+  color: #1c1c1e;
+  background: #fff;
+  font-size: 11px;
+}
+
+.stageRow {
+  padding: 10px;
+  border-color: #dedee1;
+  border-radius: 7px;
+  background: #fafafa;
+}
+
+.agentContent {
+  max-height: calc(100vh - 152px);
+  gap: 12px;
+  padding-right: 8px;
+}
+
+.agentContent section {
+  padding: 18px;
+  border-color: #dedee1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.agentContent h3 {
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.chips label {
+  min-height: 34px;
+  border-color: #dedee1;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.workflow > div,
+.mappingList > div {
+  min-height: 44px;
+  padding: 6px 0;
+  border-bottom: 1px solid #ececef;
+}
+
+.workflow > div:last-child,
+.mappingList > div:last-child {
+  border-bottom: 0;
+}
+
+.workflowOrder button,
+.reorder button,
+.remove {
+  border-color: #dedee1;
+  background: #fff;
+}
