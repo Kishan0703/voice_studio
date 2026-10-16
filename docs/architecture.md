@@ -46,6 +46,19 @@ flowchart LR
   R --> B
 ```
 
+The bridge listens on port `3100`, proxies Vobiz HTTPS callbacks to the
+Next.js app, and accepts the bidirectional media connection at `/media`. Its
+WebSocket protocol implements the Vobiz commands:
+
+- `start` — begin a media session for a call
+- `media` — bidirectional L16 audio frames
+- `playAudio` — play a reply back into the call
+- `checkpoint` — mark a turn boundary
+- `clearAudio` — clear queued audio after an interruption
+
+For local carrier testing, expose port `3100` through an HTTPS/WSS tunnel and
+point the `VOICE_STUDIO_*` callback and media variables to that public origin.
+
 ### Conversation engine
 
 Per-call traces capture stream state, detected speech, endpoint reason,
