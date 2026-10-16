@@ -34,3 +34,6 @@ flowchart LR
 - Browser microphone test sessions using Groq Whisper Large V3 Turbo for
   transcription, Groq GPT-OSS 20B for replies, and Rumik Silk Muga for speech
 - Per-turn STT, LLM, TTS, and total latency measured from real provider calls
+
+See [docs/architecture.md](docs/architecture.md) for a detailed breakdown of
+the operations store, realtime stream, Vobiz boundary, and media bridge.
