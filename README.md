@@ -37,3 +37,25 @@ flowchart LR
 
 See [docs/architecture.md](docs/architecture.md) for a detailed breakdown of
 the operations store, realtime stream, Vobiz boundary, and media bridge.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Run the media bridge in a second terminal:
+
+```bash
+npm run media:dev
+```
+
+Quality checks:
+
+```bash
+npm run check
+npm audit --omit=dev
+```
+
+See [docs/local-development.md](docs/local-development.md) for the full setup.
