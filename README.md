@@ -59,3 +59,35 @@ npm audit --omit=dev
 ```
 
 See [docs/local-development.md](docs/local-development.md) for the full setup.
+
+## Vobiz setup
+
+Create `.env.local` and configure:
+
+```bash
+VOBIZ_AUTH_ID=
+VOBIZ_AUTH_TOKEN=
+VOBIZ_CALL_ENDPOINT=https://api.vobiz.ai/api/v1/Account/YOUR_AUTH_ID/Call/
+VOBIZ_APPLICATION_ID=
+VOICE_STUDIO_PUBLIC_BASE_URL=https://voice.example.com
+VOICE_STUDIO_ANSWER_URL=https://voice.example.com/api/v1/vobiz/answer
+VOICE_STUDIO_HANGUP_URL=https://voice.example.com/api/v1/vobiz/hangup
+VOICE_STUDIO_STREAM_STATUS_URL=https://voice.example.com/api/v1/vobiz/stream-status
+VOICE_STUDIO_MEDIA_STREAM_URL=wss://voice.example.com/media
+VOICE_STUDIO_BRIDGE_SECRET=
+VOICE_STUDIO_CREDENTIALS_SECRET=
+VOICE_STUDIO_MAX_UTTERANCE_MS=6000
+VOICE_STUDIO_SILENCE_ENDPOINT_MS=650
+VOICE_STUDIO_ENABLE_LIVE_DIALING=true
+```
+
+`VOICE_STUDIO_PUBLIC_BASE_URL` must match the public HTTPS origin Vobiz calls.
+It is used when validating callback signatures behind a proxy.
+`VOICE_STUDIO_MEDIA_STREAM_URL` must be a production `wss://` endpoint that
+implements Vobiz `start`, `media`, `playAudio`, `checkpoint`, `clearAudio`, and
+socket-close handling.
+
+For the direct WebSocket architecture, attach the Vobiz number to an enabled
+XML application (or mark that application as the default number app). Its
+Answer URL must be `VOICE_STUDIO_ANSWER_URL`. A SIP trunk is only needed when a
+separate SIP media server, PBX, or hosted voice platform is the call endpoint.
