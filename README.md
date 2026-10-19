@@ -91,3 +91,23 @@ For the direct WebSocket architecture, attach the Vobiz number to an enabled
 XML application (or mark that application as the default number app). Its
 Answer URL must be `VOICE_STUDIO_ANSWER_URL`. A SIP trunk is only needed when a
 separate SIP media server, PBX, or hosted voice platform is the call endpoint.
+
+## API surface
+
+- `GET /api/v1/health`
+- `GET|PUT|DELETE /api/v1/provider-credentials`
+- `GET /api/v1/realtime/snapshot`
+- `GET /api/v1/realtime/stream`
+- `GET|POST /api/v1/agents`
+- `DELETE /api/v1/agents/:id`
+- `POST /api/v1/agent-test/turn`
+- `GET|POST /api/v1/agent-test/call`
+- `GET|POST /api/v1/agent-test/diagnostics`
+- `PATCH /api/v1/leads/:id/stage`
+- `POST /api/v1/vobiz/calls`
+- `GET /api/v1/vobiz/numbers`
+- `POST /api/v1/vobiz/answer`
+- `POST /api/v1/vobiz/hangup`
+- `POST /api/v1/vobiz/stream-status`
+
+See [docs/api.md](docs/api.md) for the full reference with descriptions.
