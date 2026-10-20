@@ -111,3 +111,14 @@ separate SIP media server, PBX, or hosted voice platform is the call endpoint.
 - `POST /api/v1/vobiz/stream-status`
 
 See [docs/api.md](docs/api.md) for the full reference with descriptions.
+
+## Security
+
+Vobiz, Deepgram, and Rumik credentials are normally entered from the
+**Connections** screen. Saved provider secrets use AES-256-GCM encryption and
+are never returned by the API. Every Vobiz callback is validated with
+HMAC-SHA256 V2/V3 signatures, and call ingestion is idempotent. Live outbound
+dialing stays locked until all required callback values exist and
+`VOICE_STUDIO_ENABLE_LIVE_DIALING` is explicitly `true`.
+
+See [docs/security.md](docs/security.md) for details.
