@@ -122,3 +122,12 @@ dialing stays locked until all required callback values exist and
 `VOICE_STUDIO_ENABLE_LIVE_DIALING` is explicitly `true`.
 
 See [docs/security.md](docs/security.md) for details.
+
+## Deployment boundary
+
+The included JSON state store is durable for a single long-running application
+instance and ideal for local testing or one-node deployment. Before horizontal
+scaling, replace it with Postgres plus Redis/pub-sub while keeping the same
+`OperationsSnapshot` and event-stream contract.
+
+See [docs/deployment.md](docs/deployment.md) for the full deployment guide.
