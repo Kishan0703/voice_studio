@@ -131,3 +131,8 @@ scaling, replace it with Postgres plus Redis/pub-sub while keeping the same
 `OperationsSnapshot` and event-stream contract.
 
 See [docs/deployment.md](docs/deployment.md) for the full deployment guide.
+
+## Contributing
+
+Pull requests are welcome. See [docs/contributing.md](docs/contributing.md) for
+setup, code style, and commit conventions.
