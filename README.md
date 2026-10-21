@@ -3,6 +3,19 @@
 Voice Studio is a strict-TypeScript Next.js workspace for operating inbound and
 outbound voice agents.
 
+## Contents
+
+- [Roadmap](#roadmap)
+- [Architecture](#architecture)
+- [What is live](#what-is-live)
+- [Run locally](#run-locally)
+- [Vobiz setup](#vobiz-setup)
+- [API surface](#api-surface)
+- [Security](#security)
+- [Deployment boundary](#deployment-boundary)
+- [Contributing](#contributing)
+- [Docs](docs)
+
 ## Roadmap
 
 - Persistent local operational state at `.voice-studio/operations.json`
