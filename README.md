@@ -7,7 +7,7 @@ operational changes through server-sent events.
 
 ## Contents
 
-- [Roadmap](#roadmap)
+- [Status](#status)
 - [Architecture](#architecture)
 - [What is live](#what-is-live)
 - [Run locally](#run-locally)
@@ -18,14 +18,14 @@ operational changes through server-sent events.
 - [Contributing](#contributing)
 - [Docs](docs)
 
-## Roadmap
+## Status
 
-- Persistent local operational state at `.voice-studio/operations.json`
-- Reconnecting server-sent event stream for agents, calls, metrics, and pipeline records
-- Agent creation through a validated server API
-- Browser microphone test sessions for STT/LLM/TTS turn evaluation
-- Vobiz inbound and outbound call boundary with signed callbacks
-- Metrics, hourly volume, live calls, and intent mix derived from recorded events
+- [x] Persistent local operational state at `.voice-studio/operations.json`
+- [x] Reconnecting server-sent event stream for agents, calls, metrics, and pipeline records
+- [x] Agent creation through a validated server API
+- [x] Browser microphone test sessions for STT/LLM/TTS turn evaluation
+- [x] Vobiz inbound and outbound call boundary with signed callbacks
+- [x] Metrics, hourly volume, live calls, and intent mix derived from recorded events
 
 ## Architecture
 
