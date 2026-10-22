@@ -1,7 +1,9 @@
 # Voice Studio
 
 Voice Studio is a strict-TypeScript Next.js workspace for operating inbound and
-outbound voice agents.
+outbound voice agents. It starts with no seeded records: agents are saved
+through the API, calls come from Vobiz, and every open dashboard receives
+operational changes through server-sent events.
 
 ## Contents
 
@@ -47,6 +49,10 @@ flowchart LR
 - Browser microphone test sessions using Groq Whisper Large V3 Turbo for
   transcription, Groq GPT-OSS 20B for replies, and Rumik Silk Muga for speech
 - Per-turn STT, LLM, TTS, and total latency measured from real provider calls
+- A live per-call trace showing stream state, detected speech, endpoint reason,
+  Deepgram Flux transcript, Groq model reply, provider timing, and failures
+- Honest empty and configuration states when no records or provider credentials
+  exist
 
 See [docs/architecture.md](docs/architecture.md) for a detailed breakdown of
 the operations store, realtime stream, Vobiz boundary, and media bridge.
